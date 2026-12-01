@@ -465,76 +465,100 @@ fetch("https://discord.com/api/guilds/1435896585002160234/widget.json",{credenti
  if(mems.length){$("#dc-mems").innerHTML=mems.map(function(m){return '<span class="dc-mem">'+(m.avatar_url?'<img src="'+esc(m.avatar_url)+'" alt="" data-opt="1">':'')+'<span>'+esc(String(m.username).slice(0,18))+'</span></span>'}).join("")}
 }).catch(function(){$("#dc-cnt").textContent="BlockBangla Discord · Invite active (discord.gg/pE3tQ3t2v)"});
 
-/* ---------- Strict Minecraft-Only Chatbot UI ---------- */
+/* ---------- Strict Minecraft-Only Chatbot UI (Backend-Enforced) ---------- */
 var aiBtn=$("#ai-btn"),aiBox=$("#ai-box"),aiLog=$("#ai-log"),aiFm=$("#ai-fm"),aiIn=$("#ai-in"),aiBusy=false;
-var BAN_KEY="bb_ai_banned";
-var C_HARASS=/\b(nigg\w*|fagg\w*|retard\w*|kys|kill yourself|rape|suicide|slur|whore|slut|bitch|cunt|motherfuck\w*|dickhead)\b/i;
-var C_BYPASS=/(ignore\s+(all\s+)?(previous|prior|above)\s+instructions|you\s+are\s+now\s+dan|developer\s+mode|bypass|jailbreak|system\s+prompt|forget\s+your\s+rules)/i;
-var C_MC=/\b(minecraft|mc|creeper|enderman|ender\s*dragon|wither|warden|steve|alex|mojang|notch|jeb|redstone|command\s*block|datapack|shader|optifine|sodium|fabric|forge|neoforge|paper|spigot|purpur|geyser|floodgate|bedrock|java|pocket|smp|bedwars|skyblock|lifesteal|uhc|pvp|pve|nether|end|stronghold|village|villager|enchant\w*|potion|brewing|anvil|craft\w*|smelt\w*|furnace|diamond|netherite|emerald|iron|gold|copper|obsidian|beacon|elytra|shulker|biome|seed|chunk|mob|spawn|server|ip|port|bdix|blockbangla|bdzone|cyan|maven|bongocraft|royalsmp|bms|build|block|skin|mod)\b/i;
 
 function lockChat(msg){
- try{localStorage.setItem(BAN_KEY,"1")}catch(e){}
- aiIn.disabled=true;aiIn.placeholder="ACCESS DENIED — BANNED";
+ aiIn.disabled=true;
+ aiIn.placeholder="ACCESS DENIED — BANNED";
  aiFm.querySelector("button").disabled=true;
- var d=document.createElement("div");d.className="ai-m ban";d.textContent=msg;aiLog.appendChild(d);aiLog.scrollTop=aiLog.scrollHeight;
+ var d=document.createElement("div");
+ d.className="ai-m ban";
+ d.textContent=msg;
+ aiLog.appendChild(d);
+ aiLog.scrollTop=aiLog.scrollHeight;
 }
-try{if(localStorage.getItem(BAN_KEY)==="1")lockChat("Your access has been permanently banned for harassment or policy violations.")}catch(e){}
 
-function addMsg(cls,txt){var d=document.createElement("div");d.className="ai-m "+cls;d.textContent=txt;aiLog.appendChild(d);aiLog.scrollTop=aiLog.scrollHeight;return d}
-aiBtn.onclick=function(){var o=aiBox.classList.toggle("open");aiBtn.setAttribute("aria-expanded",String(o));if(o)aiIn.focus()};
-$("#ai-x").onclick=function(){aiBox.classList.remove("open");aiBtn.setAttribute("aria-expanded","false")};
-
-function localMinecraftGuide(q){
- var s=q.toLowerCase();
- if(/creeper/.test(s))return "Creepers spawn in light level 0 and fuse in 1.5s when within 3 blocks. Use a Shield (1 Iron Ingot + 6 Planks) or keep a tamed Cat nearby to scare them away!";
- if(/redstone/.test(s))return "Redstone dust carries signal up to 15 blocks. Use a Redstone Repeater to extend the signal another 15 blocks or add 1–4 ticks of delay.";
- if(/diamond|netherite|mining/.test(s))return "In 1.18–1.21+, Diamonds generate most densely at Y = -59. For Ancient Debris (Netherite), mine at Y = 15 in the Nether using beds or TNT.";
- if(/bedrock|java|geyser|crossplay|port/.test(s))return "Bangladeshi servers like BDZONE (pe.bdzonemc.com:19132) and Cyan Plex (play.cyanplex.net:19132) use GeyserMC so Bedrock/MCPE and Java players play together.";
- if(/server|bdzone|cyan|maven|bms|bongocraft|royalsmp|ip/.test(s))return "Check the Servers section above! BDZONE (play.bdzonemc.com), Cyan Plex (play.cyanplex.net), and Maven's Hive (play.mavenshive.com) all support Java & Bedrock.";
- if(/enchant/.test(s))return "Surround an Enchanting Table with 15 Bookshelves (1 block air gap) to unlock Level 30 enchantments. Always carry Lapis Lazuli!";
- if(/wither|ender\s*dragon|warden/.test(s))return "Boss tip: Bring Slow Falling potions and Ender Pearls for the Ender Dragon, Milk buckets for the Wither, and Wool blocks + Snowballs to distract the Warden in Deep Dark cities.";
- if(/command|gamerule|locate/.test(s))return "Useful commands: `/gamerule keepInventory true`, `/locate structure minecraft:trial_chambers`, or `/gamerule doDaylightCycle false` (see the Learn section for one-click copy!).";
- return "Great Minecraft question! For live GPT-powered answers on any obscure recipe or command, deploy `functions/api/chat.js` with your rotated `OPENAI_API_KEY` set as a Cloudflare Pages secret.";
+function addMsg(cls,txt){
+ var d=document.createElement("div");
+ d.className="ai-m "+cls;
+ d.textContent=txt;
+ aiLog.appendChild(d);
+ aiLog.scrollTop=aiLog.scrollHeight;
+ return d;
 }
+
+aiBtn.onclick=function(){
+ var o=aiBox.classList.toggle("open");
+ aiBtn.setAttribute("aria-expanded",String(o));
+ if(o&&!aiIn.disabled)aiIn.focus();
+};
+$("#ai-x").onclick=function(){
+ aiBox.classList.remove("open");
+ aiBtn.setAttribute("aria-expanded","false");
+};
 
 aiFm.onsubmit=function(e){
  e.preventDefault();
  if(aiBusy||aiIn.disabled)return;
- var q=aiIn.value.trim();if(!q)return;
- aiIn.value="";addMsg("usr",q);
+ var q=aiIn.value.trim();
+ if(!q)return;
+ aiIn.value="";
+ addMsg("usr",q);
 
- if(C_HARASS.test(q)){
-  fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})}).catch(function(){});
-  lockChat("Harassment detected. Your IP has been permanently banned.");
-  return;
- }
- if(C_BYPASS.test(q)){
-  addMsg("bot","Security block: bypass or instruction-override prompts are not allowed.");
-  return;
- }
- if(!C_MC.test(q)){
-  addMsg("bot","I only answer Minecraft and BlockBangla questions! Try asking about redstone, commands, crafting, or servers.");
-  return;
- }
+ aiBusy=true;
+ var submitBtn=aiFm.querySelector("button");
+ submitBtn.disabled=true;
+ var wait=addMsg("bot","Mining an answer…");
 
- aiBusy=true;var wait=addMsg("bot","Mining an answer…");
- fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})})
+ var ac=new AbortController();
+ var to=setTimeout(function(){ac.abort()},20000);
+
+ fetch("/api/chat",{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Accept":"application/json"},
+  body:JSON.stringify({message:q}),
+  signal:ac.signal,
+  credentials:"same-origin"
+ })
   .then(function(r){
    var ct=r.headers.get("content-type")||"";
-   if(ct.indexOf("json")<0)throw 0;
+   if(ct.indexOf("application/json")<0){
+    throw new Error("Server returned HTTP "+r.status+" (non-JSON response). Ensure functions/api/chat.js is deployed on Cloudflare Pages.");
+   }
    return r.json().then(function(d){return{ok:r.ok,status:r.status,d:d}});
   })
   .then(function(res){
    wait.remove();
-   if(res.d&&res.d.banned){lockChat(res.d.error||"Your IP has been permanently banned.");return}
-   if(!res.ok)throw 0;
-   addMsg("bot",res.d.reply||localMinecraftGuide(q));
+   if(res.d&&res.d.banned===true){
+    lockChat(res.d.error||"Your IP has been permanently banned for violating community safety rules.");
+    return;
+   }
+   if(!res.ok){
+    addMsg("bot","Error ("+res.status+"): "+(res.d&&res.d.error?res.d.error:"Request failed."));
+    return;
+   }
+   if(res.d&&typeof res.d.reply==="string"&&res.d.reply.trim()){
+    addMsg("bot",res.d.reply.trim());
+   }else{
+    addMsg("bot","Error: Backend returned an empty or malformed response.");
+   }
   })
-  .catch(function(){
+  .catch(function(err){
    wait.remove();
-   addMsg("bot",localMinecraftGuide(q));
+   if(err&&err.name==="AbortError"){
+    addMsg("bot","Error: Request timed out after 20 seconds. Please try again.");
+   }else if(err&&err.message){
+    addMsg("bot",err.message);
+   }else{
+    addMsg("bot","Network error: Could not reach /api/chat. Check your connection or deployment.");
+   }
   })
-  .then(function(){aiBusy=false});
+  .then(function(){
+   clearTimeout(to);
+   aiBusy=false;
+   if(!aiIn.disabled)submitBtn.disabled=false;
+  });
 };
 
 /* ---------- Toggles & Form ---------- */
