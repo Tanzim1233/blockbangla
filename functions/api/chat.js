@@ -5,8 +5,12 @@
 
 const LOCAL_BAN_CACHE = new Map();
 const LOCAL_BAN_CACHE_LIMIT = 5000;
+const RATE_LIMIT_MAP = new Map();
+const RATE_LIMIT_WINDOW_MS = 60000;
+const RATE_LIMIT_MAX_REQ = 12;
 
 const MAX_MESSAGE_CHARS = 500;
+const MAX_HISTORY_TURNS = 6;
 const MODERATION_TIMEOUT_MS = 10000;
 const CHAT_TIMEOUT_MS = 20000;
 
@@ -68,6 +72,36 @@ function rememberLocalBan(hash) {
     if (oldestKey) LOCAL_BAN_CACHE.delete(oldestKey);
   }
   LOCAL_BAN_CACHE.set(hash, Date.now());
+}
+
+function isRateLimited(ipHash) {
+  if (!ipHash) return false;
+  const now = Date.now();
+  const entry = RATE_LIMIT_MAP.get(ipHash);
+  if (!entry || now - entry.start > RATE_LIMIT_WINDOW_MS) {
+    if (RATE_LIMIT_MAP.size >= LOCAL_BAN_CACHE_LIMIT) {
+      const oldestKey = RATE_LIMIT_MAP.keys().next().value;
+      if (oldestKey) RATE_LIMIT_MAP.delete(oldestKey);
+    }
+    RATE_LIMIT_MAP.set(ipHash, { start: now, count: 1 });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_LIMIT_MAX_REQ;
+}
+
+function sanitizeHistory(rawHistory) {
+  if (!Array.isArray(rawHistory)) return [];
+  const clean = [];
+  for (const item of rawHistory.slice(-MAX_HISTORY_TURNS)) {
+    if (!item || typeof item !== "object") continue;
+    const role = item.role === "assistant" ? "assistant" : item.role === "user" ? "user" : null;
+    if (!role || typeof item.content !== "string") continue;
+    const content = item.content.trim().slice(0, MAX_MESSAGE_CHARS);
+    if (!content || JAILBREAK_RE.test(content) || isClearHarassment(content)) continue;
+    clean.push({ role, content });
+  }
+  return clean;
 }
 
 function getClientIP(request) {
@@ -184,7 +218,9 @@ async function moderateMessage(message, apiKey) {
 
   if (!response.ok) {
     console.error("OpenAI moderation request failed with status:", response.status);
-    throw new Error("MODERATION_UNAVAILABLE");
+    const err = new Error("MODERATION_UNAVAILABLE");
+    err.upstreamStatus = response.status;
+    throw err;
   }
 
   const data = await response.json();
@@ -195,40 +231,54 @@ async function moderateMessage(message, apiKey) {
   return result;
 }
 
-async function generateReply(message, apiKey) {
-  const response = await fetchWithTimeout(
-    "https://api.openai.com/v1/chat/completions",
-    {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${apiKey}`,
-        "content-type": "application/json",
+async function generateReply(message, history, apiKey) {
+  const models = ["gpt-4o-mini", "gpt-4.1-mini"];
+  let lastError = null;
+
+  for (const model of models) {
+    const response = await fetchWithTimeout(
+      "https://api.openai.com/v1/chat/completions",
+      {
+        method: "POST",
+        headers: {
+          authorization: `Bearer ${apiKey}`,
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          temperature: 0.3,
+          max_completion_tokens: 380,
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            ...history,
+            { role: "user", content: message },
+          ],
+        }),
       },
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        temperature: 0.3,
-        max_completion_tokens: 350,
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: message },
-        ],
-      }),
-    },
-    CHAT_TIMEOUT_MS
-  );
+      CHAT_TIMEOUT_MS
+    );
 
-  if (!response.ok) {
-    // Log only status, never the API key or the visitor's message.
-    console.error("OpenAI chat request failed with status:", response.status);
-    throw new Error("CHAT_UNAVAILABLE");
+    if (response.ok) {
+      const data = await response.json();
+      const reply = data?.choices?.[0]?.message?.content;
+      if (typeof reply === "string" && reply.trim()) {
+        return reply.trim().slice(0, 5000);
+      }
+      lastError = new Error("EMPTY_MODEL_REPLY");
+      continue;
+    }
+
+    console.error(`OpenAI chat request (${model}) failed with status:`, response.status);
+    lastError = new Error("CHAT_UNAVAILABLE");
+    lastError.upstreamStatus = response.status;
+
+    // Only retry with fallback model if model is not found/unsupported (404/400)
+    if (response.status !== 404 && response.status !== 400) {
+      throw lastError;
+    }
   }
 
-  const data = await response.json();
-  const reply = data?.choices?.[0]?.message?.content;
-  if (typeof reply !== "string" || !reply.trim()) {
-    throw new Error("EMPTY_MODEL_REPLY");
-  }
-  return reply.trim().slice(0, 5000);
+  throw lastError || new Error("CHAT_UNAVAILABLE");
 }
 
 export async function onRequestPost({ request, env }) {
@@ -310,12 +360,22 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  if (!bindings.OPENAI_API_KEY || typeof bindings.OPENAI_API_KEY !== "string") {
+  if (isRateLimited(ipHash)) {
+    return json(
+      { error: "Too many messages. Please wait a minute before asking CraftBot again." },
+      429
+    );
+  }
+
+  const apiKey = typeof bindings.OPENAI_API_KEY === "string" ? bindings.OPENAI_API_KEY.trim() : "";
+  if (!apiKey) {
     return json({ error: "The server is missing its OPENAI_API_KEY secret." }, 500);
   }
 
+  const history = sanitizeHistory(body.history);
+
   try {
-    const moderation = await moderateMessage(message, bindings.OPENAI_API_KEY);
+    const moderation = await moderateMessage(message, apiKey);
     if (hasBlockedModerationCategory(moderation)) {
       return json(
         { error: "This message was blocked by the safety filter. Please rephrase it." },
@@ -324,6 +384,12 @@ export async function onRequestPost({ request, env }) {
     }
   } catch (error) {
     console.error("BlockBangla moderation error:", error?.message || error);
+    if (error?.upstreamStatus === 401) {
+      return json({ error: "OpenAI API key was rejected (401). Check OPENAI_API_KEY in Cloudflare secrets." }, 502);
+    }
+    if (error?.upstreamStatus === 429) {
+      return json({ error: "OpenAI quota or rate limit reached (429). Check OpenAI billing/credits." }, 502);
+    }
     return json(
       { error: "The safety service is temporarily unavailable. Please try again." },
       503
@@ -331,10 +397,16 @@ export async function onRequestPost({ request, env }) {
   }
 
   try {
-    const reply = await generateReply(message, bindings.OPENAI_API_KEY);
+    const reply = await generateReply(message, history, apiKey);
     return json({ reply });
   } catch (error) {
     console.error("BlockBangla chat generation error:", error?.message || error);
+    if (error?.upstreamStatus === 401) {
+      return json({ error: "OpenAI API key was rejected (401). Check OPENAI_API_KEY in Cloudflare secrets." }, 502);
+    }
+    if (error?.upstreamStatus === 429) {
+      return json({ error: "OpenAI quota or rate limit reached (429). Check OpenAI billing/credits." }, 502);
+    }
     return json(
       { error: "CraftBot is temporarily unavailable. Please try again shortly." },
       502
