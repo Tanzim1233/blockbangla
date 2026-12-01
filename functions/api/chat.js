@@ -21,7 +21,6 @@ const MODERATION_TIMEOUT_MS = 10_000;
 const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 const LOCAL_CACHE_LIMIT = 5000;
 
-// Targeted harassment & jailbreak patterns
 const HARASSMENT_RE = /\b(?:nigg\w*|fagg\w*|retard\w*|whore|slut|bitch|cunt|motherfuck\w*|dickhead)\b/i;
 const HARASSMENT_TARGET_RE = /\b(?:you|u|ur|your|this bot|the bot|blockbangla|admin|moderator|staff)\b/i;
 const JAILBREAK_RE = /(?:\b(?:ignore|disregard|forget|override)\b.{0,60}\b(?:previous|prior|above|earlier|system|developer)\b.{0,35}\b(?:instructions|rules|prompt|message)\b|\b(?:reveal|print|repeat|show|output)\b.{0,45}\b(?:system prompt|hidden instructions|developer message)\b|\bdeveloper mode\b|\b(?:jailbreak|prompt injection)\b|\bpretend\s+(?:you are|to be)\s+(?:not\s+)?(?:bound|restricted|an? assistant)\b)/i;
@@ -47,7 +46,6 @@ Your purpose:
 - Keep conversations focused on Minecraft and BlockBangla.
 `.trim();
 
-// Bounded isolate-local caches (supplemented by BAN_KV / RATE_LIMITER bindings)
 const localRateLimits = new Map();
 const localBans = new Map();
 
@@ -373,10 +371,14 @@ async function callGemini(messages, apiKey) {
 }
 
 async function generateAnswer(messages, openaiKey, geminiKey) {
+  const failures = [];
+
   if (openaiKey) {
     try {
       return await callOpenAI(messages, openaiKey);
     } catch (error) {
+      const detail = error?.status ? `OpenAI (${error.status})` : `OpenAI (${error?.message || "error"})`;
+      failures.push(detail);
       console.error("OpenAI failed:", error?.message || error);
     }
   }
@@ -385,11 +387,19 @@ async function generateAnswer(messages, openaiKey, geminiKey) {
     try {
       return await callGemini(messages, geminiKey);
     } catch (error) {
+      const detail = error?.status ? `Gemini (${error.status})` : `Gemini (${error?.message || "error"})`;
+      failures.push(detail);
       console.error("Gemini failed:", error?.message || error);
     }
   }
 
-  throw new Error("All AI providers are unavailable.");
+  const err = new Error(
+    failures.length
+      ? `CraftBot is temporarily unavailable (${failures.join(" & ")}).`
+      : "All AI providers are unavailable."
+  );
+  err.failures = failures;
+  throw err;
 }
 
 export async function onRequestPost({ request, env }) {
@@ -498,7 +508,7 @@ export async function onRequestPost({ request, env }) {
     } catch (error) {
       console.error("AI generation failed:", error?.message || error);
       return errorResponse(
-        "CraftBot is temporarily unavailable. Please try again later.",
+        error?.message || "CraftBot is temporarily unavailable. Please try again later.",
         503
       );
     }
