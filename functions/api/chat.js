@@ -19,6 +19,8 @@ const CONFIG = {
 
 const MODERATION_TIMEOUT_MS = 10_000;
 const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite"];
+const OPENAI_MODELS = ["gpt-4o-mini", "gpt-4.1-mini"];
 const LOCAL_CACHE_LIMIT = 5000;
 
 const HARASSMENT_RE = /\b(?:nigg\w*|fagg\w*|retard\w*|whore|slut|bitch|cunt|motherfuck\w*|dickhead)\b/i;
@@ -289,37 +291,45 @@ async function moderateWithOpenAI(message, apiKey) {
 }
 
 async function callOpenAI(messages, apiKey) {
-  const response = await withTimeout(
-    fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        messages,
-        temperature: 0.7,
-        max_tokens: 500,
+  let lastError = null;
+
+  for (const model of OPENAI_MODELS) {
+    const response = await withTimeout(
+      fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          messages,
+          temperature: 0.7,
+          max_tokens: 500,
+        }),
       }),
-    }),
-    CONFIG.REQUEST_TIMEOUT_MS
-  );
+      CONFIG.REQUEST_TIMEOUT_MS
+    );
 
-  if (!response.ok) {
-    const err = new Error(`OpenAI API error: ${response.status}`);
-    err.status = response.status;
-    throw err;
+    if (!response.ok) {
+      const err = new Error(`OpenAI API error: ${response.status} (${model})`);
+      err.status = response.status;
+      lastError = err;
+      if (response.status === 404 || response.status === 400) continue;
+      throw err;
+    }
+
+    const data = await response.json();
+    const answer = data?.choices?.[0]?.message?.content;
+
+    if (typeof answer !== "string" || !answer.trim()) {
+      throw new Error("OpenAI returned an empty response.");
+    }
+
+    return answer.trim();
   }
 
-  const data = await response.json();
-  const answer = data?.choices?.[0]?.message?.content;
-
-  if (typeof answer !== "string" || !answer.trim()) {
-    throw new Error("OpenAI returned an empty response.");
-  }
-
-  return answer.trim();
+  throw lastError || new Error("OpenAI API error: no model available.");
 }
 
 async function callGemini(messages, apiKey) {
@@ -330,44 +340,52 @@ async function callGemini(messages, apiKey) {
       parts: [{ text: message.content }],
     }));
 
-  const response = await withTimeout(
-    fetch(`${GEMINI_API_BASE}/gemini-2.5-flash:generateContent`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: SYSTEM_PROMPT }],
+  let lastError = null;
+
+  for (const model of GEMINI_MODELS) {
+    const response = await withTimeout(
+      fetch(`${GEMINI_API_BASE}/${model}:generateContent`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
         },
-        contents,
-        generationConfig: {
-          temperature: 0.7,
-          maxOutputTokens: 500,
-        },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: SYSTEM_PROMPT }],
+          },
+          contents,
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 500,
+          },
+        }),
       }),
-    }),
-    CONFIG.REQUEST_TIMEOUT_MS
-  );
+      CONFIG.REQUEST_TIMEOUT_MS
+    );
 
-  if (!response.ok) {
-    const err = new Error(`Gemini API error: ${response.status}`);
-    err.status = response.status;
-    throw err;
+    if (!response.ok) {
+      const err = new Error(`Gemini API error: ${response.status} (${model})`);
+      err.status = response.status;
+      lastError = err;
+      if (response.status === 404 || response.status === 400) continue;
+      throw err;
+    }
+
+    const data = await response.json();
+    const answer = data?.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("")
+      .trim();
+
+    if (!answer) {
+      throw new Error("Gemini returned an empty response.");
+    }
+
+    return answer;
   }
 
-  const data = await response.json();
-  const answer = data?.candidates?.[0]?.content?.parts
-    ?.map(part => part.text || "")
-    .join("")
-    .trim();
-
-  if (!answer) {
-    throw new Error("Gemini returned an empty response.");
-  }
-
-  return answer;
+  throw lastError || new Error("Gemini API error: no model available.");
 }
 
 async function generateAnswer(messages, openaiKey, geminiKey) {
