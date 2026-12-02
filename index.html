@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://api.mcsrvstat.us https://*.ytimg.com https://cdn.discordapp.com https://minotar.net https://launchercontent.mojang.com; connect-src 'self' https://api.mcsrvstat.us https://formspree.io https://discord.com https://launchercontent.mojang.com; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://*.ytimg.com https://cdn.discordapp.com https://minotar.net https://launchercontent.mojang.com; connect-src 'self' https://api.mcsrvstat.us https://formspree.io https://discord.com https://launchercontent.mojang.com; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="BlockBangla: servers, events, creators and guides for Bangladesh’s Minecraft community.">
 <meta name="theme-color" content="#14213d">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BlockBangla — Bangladesh’s Minecraft community">
+<meta property="og:description" content="Servers, events, creators and guides for Bangladesh’s Minecraft community.">
 <meta name="author" content="Tanxim">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAMklEQVR42mPwmmUVv9UNGUFEGND4cASSYAADKB/GxiuBJgQxFkUhilaoPJJR6K5CcxsAQNA/PTRuW8IAAAAASUVORK5CYII=">
 <title>BlockBangla — Bangladesh’s Minecraft community</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#2a1f16;--ink:#F4F0E6;--card:#C6C6C6;--line:#000;--muted:#e3dac4;--clay:#5FB546;--clay-text:#9be37a;--serif:'Press Start 2P','Noto Sans Bengali',monospace;--sans:'Pixelify Sans','Noto Sans Bengali',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -21,19 +26,21 @@ body{margin:0;color:var(--ink);font:400 19px/1.35 var(--sans);overflow-x:hidden;
 h1,h2,h3,.logo,.mq,.ev .d,.av,.btn,.lang,.link,.chip,.credit{font-weight:400}
 h1,h2,h3{font-family:var(--serif);line-height:1.25;margin:0}
 a{color:inherit}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid #ffff55;outline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:#5b3f26 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAsElEQVR42p2RMQoCQRAE5xNGfsBQvEx/YGgimPkBU8HYhztHLUWz2QnDMju33dN9Xddl/3ks3+f5dTt209UNxZzq6/t+6kk1gC6nfXaJtPrNCqADIPe0R6K6HHabqlwNB9wsnOwNDzxKxepRrUSrJC6opOgB5OsB+McDciU2EOgZGkixjjT8QJ9458ODcpNMTEa53YM/OEOAL9XqqhRg+JlMn9obwU2/P/HmnWls9vADZ9HcWRCuDQkAAAAASUVORK5CYII=) 0 0/64px 64px;border-bottom:4px solid #24170c;color:#F0EEE6}
+header .wrap{max-width:1400px}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:8px}
 .logo{font:400 14px var(--serif);text-decoration:none;display:flex;gap:12px;align-items:center;text-shadow:2px 2px #000}
 .logo i{width:30px;height:30px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAMklEQVR42mPwmmUVv9UNGUFEGND4cASSYAADKB/GxiuBJgQxFkUhilaoPJJR6K5CcxsAQNA/PTRuW8IAAAAASUVORK5CYII=) center/100% 100%;image-rendering:pixelated;transition:filter .3s}
 .logo:hover i{filter:brightness(1.25)}
-nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;position:relative}
-nav a{text-decoration:none;font:400 11px var(--serif);text-shadow:2px 2px #000;padding:10px 4px;border-bottom:2px solid transparent}
+nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0;position:relative}
+nav a{text-decoration:none;font:400 10px var(--serif);white-space:nowrap;text-shadow:2px 2px #000;padding:10px 4px;border-bottom:2px solid transparent}
 nav a.on,nav a:hover{border-color:var(--clay)}
 #burger{display:none;background:#8b8b8b;border:0;color:#fff;padding:8px 10px;font:400 10px var(--serif);box-shadow:inset -3px -3px #555,inset 3px 3px #c6c6c6,0 0 0 3px #000;text-shadow:2px 2px #3f3f3f;cursor:pointer}
 #hero{position:relative;height:100svh;min-height:600px;background:#14213d;color:#F0EEE6;overflow:hidden}
-#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
 #c:active{cursor:grabbing}
 .hero-ctl{position:absolute;top:calc(82px + env(safe-area-inset-top,0px));right:24px;z-index:4;display:flex;gap:8px;align-items:center}
 .hero-tip{font:400 13px var(--sans);color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border:2px solid #000;text-shadow:1px 1px #000}
@@ -89,7 +96,7 @@ section::before{content:"";position:absolute;top:0;left:0;right:0;height:48px;ba
 .ev h3{font-size:13px;line-height:1.5}
 .ev:hover h3{text-decoration:underline;text-decoration-color:var(--clay)}
 .ev .detail{grid-column:2/4;max-height:0;overflow:hidden;color:var(--muted);transition:max-height .4s ease}
-.ev.open .detail{max-height:180px;margin-top:8px}
+.ev.open .detail{max-height:420px;margin-top:8px}
 .ev .tag{background:#3a3a3a;color:#fff;border-color:#000}
 .news .card .tile{height:110px}
 .cr{display:flex;gap:16px;align-items:center;padding:20px;transition:transform .2s}
@@ -123,7 +130,7 @@ footer small{display:block;margin-top:36px;color:#bbb;max-width:760px}
 .chip{cursor:pointer}
 .addf{margin-top:34px;padding:22px;display:grid;gap:10px;grid-template-columns:1fr 1fr auto}
 .addf b,.addf small{grid-column:1/-1;color:#1b1b1b}
-.rm{background:none;border:0;color:#b71c1c;text-decoration:underline;cursor:pointer;font:inherit;font-size:15px}
+.rm{background:none;border:0;color:#8f1414;text-decoration:underline;cursor:pointer;font:inherit;font-size:15px}
 .motd{font-size:15px;color:#2e2e2e;font-style:italic;margin:0;background:rgba(0,0,0,.08);padding:4px 8px}
 #prog{position:fixed;top:0;left:0;right:0;height:10px;background:linear-gradient(#b6ff62,#5fd400);box-shadow:0 2px 0 #1a3d00,0 0 0 2px #000;transform:scaleX(0);transform-origin:left;z-index:60}
 .mq{overflow:hidden;background:#5FB546;color:#0d1a08;padding:16px 0;white-space:nowrap;font:400 14px var(--serif);border-block:4px solid #000}
@@ -136,7 +143,7 @@ footer small{display:block;margin-top:36px;color:#bbb;max-width:760px}
 .bit{position:fixed;width:8px;height:8px;background:var(--clay);pointer-events:none;z-index:70}
 html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}html.calm{scroll-behavior:auto}
 #ind{position:absolute;left:0;bottom:0;height:3px;width:0;background:#ffff55;pointer-events:none}
-@media (min-width:821px){nav a.on{border-color:transparent}nav a:hover{border-color:var(--clay)}}
+@media (min-width:1281px){nav a.on{border-color:transparent}nav a:hover{border-color:var(--clay)}}
 .hint{position:absolute;left:50%;bottom:20px;z-index:3;transform:translateX(-50%);width:22px;height:36px;border:2px solid rgba(240,238,230,.7);pointer-events:none}
 .hint::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;background:var(--clay);animation:dot 1.6s ease-in-out infinite}
 @keyframes dot{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
@@ -145,7 +152,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 .wm{font:400 clamp(18px,7vw,100px)/1 var(--serif);color:#F0EEE6;text-shadow:5px 5px 0 #000;margin:48px 0 0;display:flex;overflow:hidden;padding-bottom:.08em}.wm span{display:inline-block;transition:transform .25s cubic-bezier(.3,1.8,.5,1),color .2s}.wm span:hover{transform:translateY(-10%);color:#ffff55}
 #cur{position:fixed;left:0;top:0;width:16px;height:16px;background:linear-gradient(#fff,#fff) center/100% 2px no-repeat,linear-gradient(#fff,#fff) center/2px 100% no-repeat;mix-blend-mode:difference;pointer-events:none;z-index:90;opacity:0}
 @media (hover:none){#cur{display:none}}
-@media (max-width:820px){#ind{display:none}}
+@media (max-width:1280px){#ind{display:none}}
 .sk{background:linear-gradient(90deg,transparent,rgba(95,181,70,.35),transparent);background-size:200% 100%;animation:sh 1.2s linear infinite;padding:0 8px}@keyframes sh{to{background-position:-200% 0}}
 .btn:active,.addf button:active,.addr button:active{transform:scale(.94)!important}
 .fav{width:28px;height:28px;image-rendering:pixelated;vertical-align:middle;margin-right:8px}
@@ -172,7 +179,8 @@ form{display:grid;gap:12px;margin-top:22px}#fm input,#fm select,#fm textarea{fon
 .skin-box img{width:64px;height:64px;background:#3a3a3a;border:3px solid #000;image-rendering:pixelated}
 .skin-form{display:flex;gap:8px;flex-wrap:wrap;margin:0;flex:1}
 .skin-form input{background:#111;color:#fff;border:2px solid #8b8b8b;padding:10px 12px;font:inherit;flex:1 1 160px}
-html.nether body{background:#2d0909;filter:hue-rotate(-35deg) saturate(1.35)}
+html.nether{filter:hue-rotate(-35deg) saturate(1.35)}
+html.nether body{background:#2d0909}
 html.nether #hero{background:#1a0505}
 @keyframes netherWobble{0%,100%{transform:skewX(0deg) scale(1)}25%{transform:skewX(2deg) scale(1.01)}75%{transform:skewX(-2deg) scale(.99)}}
 .portal-flash{animation:netherWobble .45s ease-in-out 3}
@@ -195,13 +203,25 @@ html.nether #hero{background:#1a0505}
 .ai-fm button{padding:9px 12px;font-size:10px}
 @media (max-width:900px){.hotbar{display:none}.toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 @media (max-width:820px){.addf{grid-template-columns:1fr}.two{grid-template-columns:1fr}
-#burger{display:block}
-nav ul{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0;background:#5b3f26 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAsElEQVR42p2RMQoCQRAE5xNGfsBQvEx/YGgimPkBU8HYhztHLUWz2QnDMju33dN9Xddl/3ks3+f5dTt209UNxZzq6/t+6kk1gC6nfXaJtPrNCqADIPe0R6K6HHabqlwNB9wsnOwNDzxKxepRrUSrJC6opOgB5OsB+McDciU2EOgZGkixjjT8QJ9458ODcpNMTEa53YM/OEOAL9XqqhRg+JlMn9obwU2/P/HmnWls9vADZ9HcWRCuDQkAAAAASUVORK5CYII=) 0 0/64px 64px;border-bottom:4px solid #24170c;flex-direction:column;gap:0;padding:8px 24px 16px;display:none}
-nav ul.open{display:flex}nav li a{display:block;padding:14px 0;border-bottom:1px solid rgba(240,238,230,.12)}
 .ev{grid-template-columns:76px 1fr}.ev .reg{grid-column:2}.ev .detail{grid-column:1/3}
 #community .box,footer .cols{grid-template-columns:1fr}
 section{padding-top:90px}.splash{top:-30px}.hero-ctl{top:calc(74px + env(safe-area-inset-top,0px));right:14px}
 }
+@media (max-width:1280px){
+#burger{display:block}
+nav ul{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0;background:#5b3f26 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAsElEQVR42p2RMQoCQRAE5xNGfsBQvEx/YGgimPkBU8HYhztHLUWz2QnDMju33dN9Xddl/3ks3+f5dTt209UNxZzq6/t+6kk1gC6nfXaJtPrNCqADIPe0R6K6HHabqlwNB9wsnOwNDzxKxepRrUSrJC6opOgB5OsB+McDciU2EOgZGkixjjT8QJ9458ODcpNMTEa53YM/OEOAL9XqqhRg+JlMn9obwU2/P/HmnWls9vADZ9HcWRCuDQkAAAAASUVORK5CYII=) 0 0/64px 64px;border-bottom:4px solid #24170c;flex-direction:column;gap:0;padding:8px 24px 16px;display:none}
+nav ul.open{display:flex}nav li a{display:block;padding:14px 0;border-bottom:1px solid rgba(240,238,230,.12)}
+}
+@media (max-width:560px){
+header .wrap{padding:0 14px}.nav{gap:6px}
+header .logo{font-size:10px;gap:8px}header .logo i{width:26px;height:26px}
+header .lang,#burger{padding:8px 7px;font-size:9px}
+#bgm .lbl,#fx .lbl{display:none}
+.lang[aria-pressed=true]{background:#5b8f31;box-shadow:inset -4px -4px #34571c,inset 4px 4px #8fd05a,0 0 0 3px #000}
+}
+@media (max-width:400px){header .logo{font-size:0;gap:0}}
+.two>*,.cmd{min-width:0}
+main{overflow-x:hidden;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -211,10 +231,10 @@ section{padding-top:90px}.splash{top:-30px}.hero-ctl{top:calc(74px + env(safe-ar
 <header><div class="wrap nav">
 <a class="logo" href="#home"><i></i>BlockBangla</a>
 <div style="display:flex;gap:8px;align-items:center">
-<button class="lang" id="bgm" type="button" aria-label="Toggle Minecraft ambient music" aria-pressed="false">♪ Music: Off</button>
-<button class="lang" id="fx" type="button" aria-label="Toggle motion effects" aria-pressed="true">FX: On</button>
-<button class="lang" id="lang" aria-label="Switch language">বাংলা</button>
-<button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+<button class="lang" id="bgm" type="button" aria-label="Toggle Minecraft ambient music" aria-pressed="false"><span aria-hidden="true">♪</span><span class="lbl"> Music: Off</span></button>
+<button class="lang" id="fx" type="button" aria-label="Toggle motion effects" aria-pressed="true">FX<span class="lbl">: On</span></button>
+<button class="lang" id="lang" type="button" lang="bn" title="Switch language to Bengali">বাংলা</button>
+<button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </div>
 <nav aria-label="Main"><ul id="menu">
 <li><a href="#home" class="on" data-bn="হোম">Home</a></li><li><a href="#servers" data-bn="সার্ভার">Servers</a></li><li><a href="#events" data-bn="ইভেন্ট">Events</a></li><li><a href="#news" data-bn="খবর">News</a></li><li><a href="#creators" data-bn="ক্রিয়েটর">Creators</a></li><li><a href="#learn" data-bn="শিখুন">Learn</a></li><li><a href="#history" data-bn="ইতিহাস">History</a></li><li><a href="#community" data-bn="কমিউনিটি">Community</a></li>
@@ -234,14 +254,14 @@ section{padding-top:90px}.splash{top:-30px}.hero-ctl{top:calc(74px + env(safe-ar
 <div class="btns">
 <a class="btn p" href="#servers" data-bn="সার্ভার দেখুন">Explore Servers</a>
 <a class="btn dc" href="https://discord.gg/pE3tQ3t2v" target="_blank" rel="noopener noreferrer" data-bn="ডিসকর্ডে যোগ দিন">Join Discord</a>
-<a class="btn" href="#community" data-bn="কমিউনিটিতে যোগ দিন">Submit Build</a>
+<a class="btn" href="#community" data-bn="বিল্ড জমা দিন">Submit Build</a>
 </div>
 </div></div></div>
 
 <div class="mq" aria-hidden="true"><div class="mq-t"><span>Survival</span><span>BedWars</span><span>Skyblock</span><span>Lifesteal</span><span>Redstone</span><span>Build Contests</span><span>Java + Bedrock</span><span>Bangla Creators</span><span>Survival</span><span>BedWars</span><span>Skyblock</span><span>Lifesteal</span><span>Redstone</span><span>Build Contests</span><span>Java + Bedrock</span><span>Bangla Creators</span></div></div>
 <section id="servers"><div class="wrap">
 <div class="head"><h2 data-bn="আপনার সার্ভার খুঁজুন">Find your server</h2><p>Pick a world, copy the address, paste it into Minecraft’s Multiplayer screen.</p></div>
-<p class="note">Status is checked live from the public mcsrvstat.us API when this page is hosted online. If a check fails, the card says “Status unavailable”.</p>
+<p class="note">Status is checked live through the public mcsrvstat.us service. If a check fails, the card says “Status unavailable”.</p>
 <div class="ctl" role="search">
 <input id="q" type="search" placeholder="Search name, mode or address" aria-label="Search servers">
 <select id="srt" aria-label="Sort servers"><option value="pl">Most players</option><option value="nm">Name A–Z</option></select>
@@ -266,7 +286,7 @@ section{padding-top:90px}.splash{top:-30px}.hero-ctl{top:calc(74px + env(safe-ar
 
 <section id="creators"><div class="wrap">
 <div class="head"><h2 data-bn="ক্রিয়েটর">Creators</h2><p>The people making Minecraft videos, builds and tutorials in Bangla.</p></div>
-<p class="note">Latest Bangla Minecraft videos load from YouTube through your /api/youtube proxy. Creator cards below link to YouTube searches until channel URLs are confirmed.</p><div class="grid" id="yt" style="margin-bottom:30px"></div>
+<p class="note">Creator cards link to YouTube searches until each official channel page is confirmed. Latest videos appear here when available.</p><div class="grid" id="yt" style="margin-bottom:30px"></div>
 <div class="grid" id="cr"></div></div></section>
 
 <div class="mq r" aria-hidden="true"><div class="mq-t"><span>Learn</span><span>History</span><span>Creators</span><span>Events</span><span>Community</span><span>মাইনক্রাফ্ট</span><span>Learn</span><span>History</span><span>Creators</span><span>Events</span><span>Community</span><span>মাইনক্রাফ্ট</span></div></div>
@@ -326,6 +346,10 @@ var calm=false;try{calm=localStorage.getItem('bb_calm')==='1'}catch(e){}
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches||calm;if(calm)document.documentElement.classList.add('calm');
 document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&t.dataset&&t.dataset.opt)t.remove()},true);
 var $=function(s){return document.querySelector(s)};
+var HOSTED=/^https?:$/.test(location.protocol);
+function safeHref(u){try{var o=new URL(String(u),location.href);return /^https?:$/.test(o.protocol)?o.href:"#"}catch(e){return "#"}}
+function copyText(v){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(v);
+ return new Promise(function(res,rej){var t=document.createElement("textarea");t.value=v;t.setAttribute("readonly","");t.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();ok?res():rej()})}
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 /* ---------- 8-Bit Web Audio SFX & Ambient C418-Style Music ---------- */
@@ -346,7 +370,7 @@ o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+2.7);
 if(noteIdx%4===1){var p=c.createOscillator(),pg=c.createGain();p.type='triangle';p.frequency.setValueAtTime(freq/2,t);
 pg.gain.setValueAtTime(0.0001,t);pg.gain.linearRampToValueAtTime(0.025,t+0.8);pg.gain.exponentialRampToValueAtTime(0.0001,t+4.2);
 p.connect(pg);pg.connect(c.destination);p.start(t);p.stop(t+4.3)}}catch(e){}}
-$('#bgm').onclick=function(){bgmOn=!bgmOn;this.textContent=bgmOn?'♪ Music: On':'♪ Music: Off';this.setAttribute('aria-pressed',String(bgmOn));
+$('#bgm').onclick=function(){bgmOn=!bgmOn;this.querySelector('.lbl').textContent=bgmOn?' Music: On':' Music: Off';this.setAttribute('aria-pressed',String(bgmOn));
 if(bgmOn){ach('disc','Music Disc: Sweden');playAmbientNote();bgmTimer=setInterval(playAmbientNote,1900)}else{clearInterval(bgmTimer)}};
 
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2600)}
@@ -368,7 +392,7 @@ var EV=[
 {t:"Bengal Heritage Build Showcase (Victory Day)",s:"2026-12-16T10:00:00+06:00",o:"BlockBangla Builders Collective",x:"Open call for voxel tributes to Jatiya Smriti Soudho, Shaheed Minar, Paharpur and riverine Bengal.",r:0}];
 var NW=[
 {t:"Open oral history vault for 2011–2016 Minecraft memories",c:"Community",dt:"8 Nov 2026",p:"Veteran players can submit dated screenshots, server logs and memories from the Beta, Hamachi and early Facebook eras.",u:"#history",i:2},
-{t:"#minecraftbangla passes 19,000 videos on YouTube",c:"Creators",dt:"Nov 2026",p:"Public hashtag counts show 19K+ videos on 3,600+ channels, per your ledger’s 8 Nov 2026 observation.",u:"https://www.youtube.com/hashtag/minecraftbangla",i:3},
+{t:"#minecraftbangla passes 19,000 videos on YouTube",c:"Creators",dt:"Nov 2026",p:"Public hashtag counts show 19K+ videos on 3,600+ channels, per a community ledger observation on 8 Nov 2026.",u:"https://www.youtube.com/hashtag/minecraftbangla",i:3},
 {t:"Minecraft game drops and Java–Bedrock parity",c:"Minecraft",dt:"2025–2026",p:"Mojang’s newsroom tracks the regular game drops. Check it for current version details.",u:"https://www.minecraft.net/en-us/articles",i:4}];
 var MJ_FALLBACK=[
 {title:"Mounts of Mayhem & Nautilus Mob Drop",tag:"Game Drop",date:"Minecraft.net",text:"Explore underwater rides with the Nautilus, Zombie Nautilus, and new Spear weapon mechanics.",url:"https://www.minecraft.net/en-us/articles",i:1},
@@ -399,39 +423,39 @@ function chips(){var set={};all().forEach(function(x){x.m.forEach(function(m){se
 function badge(x){var d=st[x.a];if(!d)return '<span class="status sk">Checking…</span>';if(d.err)return '<span class="status">Status unavailable</span>';
  return d.on?'<span class="status live"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Online · <b class="num" data-a="'+esc(x.a)+'" data-n="'+d.pl+'">'+d.pl+'</b>/'+d.max+'</span>':'<span class="status off">Offline</span>'}
 function render(){var l=vis(),i=0;
- $("#sv").innerHTML=l.length?l.map(function(x){var d=st[x.a]||{},k=i++;return '<article class="card">'+pic(SV.indexOf(x)>-1?SV.indexOf(x):k+2,"Minecraft server artwork for "+esc(x.n))+'<div class="body"><h3><img class="fav" alt="" width="28" height="28" src="https://api.mcsrvstat.us/icon/'+esc(x.a)+'" data-opt="1">'+esc(x.n)+'</h3><div class="meta">'+badge(x)+((d.ver||x.v)?'<span class="tag">'+esc(d.ver||x.v)+'</span>':'')+'</div>'+(d.motd?'<p class="motd">“'+esc(d.motd)+'”</p>':'')+'<div class="meta">'+x.m.map(function(m){return '<span class="tag">'+esc(m)+'</span>'}).join("")+'</div><p>'+esc(x.d)+'</p><div class="addr"><code>'+esc(x.a)+'</code><button data-copy="'+esc(x.a)+'" aria-label="Copy Java address for '+esc(x.n)+'">Copy</button></div><div class="meta">'+(x.b?'<div class="bedrock-row">Bedrock: <code>'+esc(x.b)+'</code><button type="button" class="mini-copy" data-copy="'+esc(x.b)+'" aria-label="Copy Bedrock address for '+esc(x.n)+'">Copy</button></div>':'')+(x.w?'<a href="'+esc(x.w)+'" target="_blank" rel="noopener noreferrer">Website</a>':'')+(x.cu?'<button class="rm" data-rm="'+esc(x.a)+'">Remove</button>':'')+'</div></div></article>'}).join(""):'<p>No servers match. Clear the search or filters.</p>'}
+ $("#sv").innerHTML=l.length?l.map(function(x){var d=st[x.a]||{},k=i++;return '<article class="card">'+pic(SV.indexOf(x)>-1?SV.indexOf(x):k+2,"Minecraft server artwork for "+esc(x.n))+'<div class="body"><h3>'+(d.icon?'<img class="fav" alt="" width="28" height="28" src="'+d.icon+'">':'')+esc(x.n)+'</h3><div class="meta">'+badge(x)+((d.ver||x.v)?'<span class="tag">'+esc(d.ver||x.v)+'</span>':'')+'</div>'+(d.motd?'<p class="motd">“'+esc(d.motd)+'”</p>':'')+'<div class="meta">'+x.m.map(function(m){return '<span class="tag">'+esc(m)+'</span>'}).join("")+'</div><p>'+esc(x.d)+'</p><div class="addr"><code>'+esc(x.a)+'</code><button data-copy="'+esc(x.a)+'" aria-label="Copy Java address for '+esc(x.n)+'">Copy</button></div><div class="meta">'+(x.b?'<div class="bedrock-row">Bedrock: <code>'+esc(x.b)+'</code><button type="button" class="mini-copy" data-copy="'+esc(x.b)+'" aria-label="Copy Bedrock address for '+esc(x.n)+'">Copy</button></div>':'')+(x.w?'<a href="'+esc(x.w)+'" target="_blank" rel="noopener noreferrer">Website</a>':'')+(x.cu?'<button class="rm" data-rm="'+esc(x.a)+'">Remove</button>':'')+'</div></div></article>'}).join(""):'<p>No servers match. Clear the search or filters.</p>'}
 var prevN={},firstDone=false;
 function roll(){if(!window.gsap||RM)return;document.querySelectorAll("#sv .num").forEach(function(el){var k=el.dataset.a,to=+el.dataset.n,from=prevN[k]===undefined?0:prevN[k],o={v:from};prevN[k]=to;if(from===to)return;el.textContent=from;gsap.to(o,{v:to,duration:1,ease:"power2.out",onUpdate:function(){el.textContent=Math.round(o.v)}})})}
-function ping(x){if(!ADDR.test(x.a)){st[x.a]={err:1};return Promise.resolve(st[x.a])}return fetch("https://api.mcsrvstat.us/3/"+encodeURIComponent(x.a)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){st[x.a]={on:!!d.online,pl:d.players?d.players.online:0,max:d.players?d.players.max:0,ver:d.version||"",motd:d.motd&&d.motd.clean?d.motd.clean.join(" ").trim().slice(0,90):""};return st[x.a]}).catch(function(){st[x.a]=st[x.a]&&!st[x.a].err?st[x.a]:{err:1};return st[x.a]})}
+function ping(x){if(!ADDR.test(x.a)){st[x.a]={err:1};return Promise.resolve(st[x.a])}return fetch("https://api.mcsrvstat.us/3/"+encodeURIComponent(x.a)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){st[x.a]={on:!!d.online,pl:d.players?d.players.online:0,max:d.players?d.players.max:0,ver:d.version||"",icon:/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(d.icon||"")?d.icon:"",motd:d.motd&&d.motd.clean?d.motd.clean.join(" ").trim().slice(0,90):""};return st[x.a]}).catch(function(){st[x.a]=st[x.a]&&!st[x.a].err?st[x.a]:{err:1};return st[x.a]})}
 var lastR=0;function refresh(){if(busy||Date.now()-lastR<15000)return;lastR=Date.now();busy=true;$("#upd").textContent="Checking servers…";
  Promise.all(all().map(ping)).then(function(){busy=false;render();roll();if(!firstDone){firstDone=true;if(window.gsap&&window.ScrollTrigger&&!RM)gsap.from("#sv .card",{opacity:0,y:50,scale:.92,duration:.7,stagger:.08,ease:"back.out(1.4)",clearProps:"opacity,transform",scrollTrigger:{trigger:"#sv",start:"top 90%",once:true}})}var bad=all().every(function(x){return st[x.a]&&st[x.a].err});if(bad){$("#upd").textContent="Live status is unavailable right now. The status service may be rate-limiting or blocked. Listings are shown without status.";return}var n=all().filter(function(x){return st[x.a]&&st[x.a].on}).length;$("#upd").textContent=n+" of "+all().length+" servers online. Last checked "+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date())+" (Dhaka). Updates every 60 seconds."})}
 chips();render();refresh();
 setInterval(function(){if(!document.hidden)refresh()},60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
 ["q","srt","onl"].forEach(function(id){$("#"+id).addEventListener("input",render)});
-$("#rf").onclick=refresh;
+$("#rf").onclick=function(){if(busy||Date.now()-lastR<15000){toast("Just checked. Try again in a few seconds.");return}refresh()};
 $("#chips").onclick=function(e){var b=e.target.closest("[data-m]");if(b){mode=b.dataset.m;chips();render()}};
 $("#sv").onclick=function(e){var c=e.target.closest("[data-copy]"),r=e.target.closest("[data-rm]");
- if(c){ach("copy","Taking Inventory");sfx("orb");var v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast("Copied "+v)},function(){toast("Copy failed. Select the address and copy it manually.")})}
+ if(c){ach("copy","Taking Inventory");sfx("orb");var v=c.dataset.copy;copyText(v).then(function(){toast("Copied "+v)},function(){toast("Copy failed. Select the address and copy it manually.")})}
  if(r){custom=custom.filter(function(x){return x.a!==r.dataset.rm});saveC();chips();render()}};
-$("#add").onsubmit=function(e){e.preventDefault();var n=$("#an").value.trim(),a=$("#aa").value.trim().toLowerCase(),m=$("#am");n=n.replace(/[\u0000-\u001f<>]/g,"").slice(0,40);if(!n){m.textContent="Enter a server name.";return}if(custom.length>=10){m.textContent="You can add up to 10 servers.";return}if(Date.now()-lastAdd<5000){m.textContent="Please wait a few seconds.";return}lastAdd=Date.now();
+$("#add").onsubmit=function(e){e.preventDefault();var n=$("#an").value.trim(),a=$("#aa").value.trim().toLowerCase(),m=$("#am");n=n.replace(/[\u0000-\u001f<>]/g,"").slice(0,40);if(!n){m.textContent="Enter a server name.";return}if(custom.length>=10){m.textContent="You can add up to 10 servers.";return}if(Date.now()-lastAdd<5000){m.textContent="Please wait a few seconds.";return}
  if(!okAddr(a)){m.textContent="Enter a public address like play.example.com or play.example.com:25565.";return}
  if(all().some(function(x){return x.a===a})){m.textContent="That server is already listed.";return}
- m.textContent="Checking "+a+"…";ping({a:a}).then(function(d){if(d.err){m.textContent="Couldn’t reach the status service. Try again later.";delete st[a];return}
+ lastAdd=Date.now();m.textContent="Checking "+a+"…";ping({a:a}).then(function(d){if(d.err){m.textContent="Couldn’t reach the status service. Try again later.";delete st[a];return}
   if(!d.on){m.textContent="That server looks offline, so it wasn’t added. Start it and try again.";delete st[a];return}
   custom.push({n:n,a:a});saveC();ach("owner","Server Owner");$("#add").reset();m.textContent="Added. It’s saved in this browser only.";chips();render()})};
 
 var fmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});
 function gcalUrl(e){var d=new Date(e.s),end=new Date(d.getTime()+7200000),iso=function(x){return x.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")};return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(e.t)+"&dates="+iso(d)+"/"+iso(end)+"&details="+encodeURIComponent(e.x+" — Organized by "+e.o)+"&ctz=Asia/Dhaka"}
-$("#ev").innerHTML=EV.map(function(e,i){var d=new Date(e.s),past=d<new Date(),dd=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"numeric"}).format(d),mm=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",month:"short"}).format(d);return '<div class="ev"><div class="d">'+dd+'<small>'+mm+'</small></div><div><h3><button type="button" class="evb" aria-expanded="false" aria-controls="d'+i+'">'+e.t+'</button></h3><div class="meta"><span>'+fmt.format(d)+' (Dhaka)</span><span>'+e.o+'</span></div></div><span class="tag reg">'+(past?(e.r?"Recurring · past date":"Archive"):"Upcoming")+'</span><div class="detail" id="d'+i+'">'+e.x+' <br><a href="'+gcalUrl(e)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;color:#9be37a;text-decoration:underline">+ Add to Google Calendar</a></div></div>'}).join("");
+$("#ev").innerHTML=EV.map(function(e,i){var d=new Date(e.s),past=d<new Date(),dd=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"numeric"}).format(d),mm=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",month:"short"}).format(d);return '<div class="ev"><div class="d">'+dd+'<small>'+mm+'</small></div><div><h3><button type="button" class="evb" aria-expanded="false" aria-controls="ev-d'+i+'">'+esc(e.t)+'</button></h3><div class="meta"><span>'+fmt.format(d)+' (Dhaka)</span><span>'+esc(e.o)+'</span></div></div><span class="tag reg">'+(past?(e.r?"Recurring · past date":"Archive"):"Upcoming")+'</span><div class="detail" id="ev-d'+i+'">'+esc(e.x)+' <br><a href="'+gcalUrl(e)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;color:#9be37a;text-decoration:underline">+ Add to Google Calendar</a></div></div>'}).join("");
 $("#ev").onclick=function(ev){if(ev.target.closest("a"))return;var row=ev.target.closest(".ev");if(!row)return;var o=row.classList.toggle("open");row.querySelector(".evb").setAttribute("aria-expanded",o)};
 
 /* ---------- Live Mojang / Minecraft.net Feed + Community News ---------- */
 function renderMojang(items,live){
- $("#mj-note").textContent=live?"Live updates directly from Mojang’s official Minecraft.net feed:":"Showing latest Minecraft game drops & mob highlights (connect online for live Mojang feed):";
+ if(live)$("#mj-note").textContent="Live updates directly from Mojang’s official Minecraft.net feed:";
  $("#mj").innerHTML=items.map(function(m,idx){
-  var imgHtml=m.img?'<div class="tile" style="background:#1e3a1e"><img loading="lazy" src="'+esc(m.img)+'" alt="" data-opt="1"></div>':pic(m.i||idx,"");
-  return '<article class="card tilt">'+imgHtml+'<div class="body"><div class="meta"><span class="tag" style="background:#5FB546;color:#000">'+esc(m.tag)+'</span><span>'+esc(m.date)+'</span></div><h3>'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p><a href="'+esc(m.url)+'" target="_blank" rel="noopener noreferrer">Official Minecraft.net</a></div></article>';
+  var imgHtml=(m.img&&/^https:\/\/launchercontent\.mojang\.com\//.test(m.img))?'<div class="tile" style="background:#1e3a1e"><img loading="lazy" src="'+esc(m.img)+'" alt="" data-opt="1"></div>':pic(m.i||idx,"");
+  return '<article class="card tilt">'+imgHtml+'<div class="body"><div class="meta"><span class="tag" style="background:#5FB546;color:#000">'+esc(m.tag)+'</span><span>'+esc(m.date)+'</span></div><h3>'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p><a href="'+esc(safeHref(m.url))+'" target="_blank" rel="noopener noreferrer">Official Minecraft.net</a></div></article>';
  }).join("");
 }
 renderMojang(MJ_FALLBACK,false);
@@ -443,19 +467,21 @@ fetch("https://launchercontent.mojang.com/v2/news.json",{credentials:"omit"}).th
   if(u&&u[0]==="/")u="https://launchercontent.mojang.com"+u;
   return {title:x.title,tag:x.category||"Minecraft Official",date:x.date||"Latest",text:String(x.text||"").slice(0,130),url:x.readMoreLink||"https://www.minecraft.net/en-us/articles",img:u};
  }),true);
-}).catch(function(){});
+}).catch(function(){$("#mj-note").textContent="Showing recent Minecraft highlights. The live Mojang feed isn’t available right now."});
 
-$("#nw").innerHTML=NW.map(function(n){return '<article class="card tilt">'+pic(n.i,"")+'<div class="body"><div class="meta"><span class="tag">'+n.c+'</span><span>'+n.dt+'</span></div><h3>'+n.t+'</h3><p>'+n.p+'</p><a href="'+n.u+'"'+(n.u[0]=="#"?"":' target="_blank" rel="noopener noreferrer"')+'>Read source</a></div></article>'}).join("");
-$("#cr").innerHTML=CR.map(function(c){return '<a class="cr" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c[0]+" Minecraft")+'"><div class="av">'+c[0][0]+'</div><div><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div></a>'}).join("");
+$("#nw").innerHTML=NW.map(function(n){return '<article class="card tilt">'+pic(n.i,"")+'<div class="body"><div class="meta"><span class="tag">'+esc(n.c)+'</span><span>'+esc(n.dt)+'</span></div><h3>'+esc(n.t)+'</h3><p>'+esc(n.p)+'</p><a href="'+esc(n.u)+'"'+(n.u[0]=="#"?"":' target="_blank" rel="noopener noreferrer"')+'>Read source</a></div></article>'}).join("");
+$("#cr").innerHTML=CR.map(function(c){return '<a class="cr" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query='+encodeURIComponent(c[0]+" Minecraft")+'"><div class="av">'+esc(c[0][0])+'</div><div><h3>'+esc(c[0])+'</h3><p>'+esc(c[1])+'</p></div></a>'}).join("");
 function safeImg(u){try{var o=new URL(u);return o.protocol==="https:"&&/(^|\.)ytimg\.com$/.test(o.hostname)?o.href:""}catch(e){return ""}}
-fetch("/api/youtube?q="+encodeURIComponent("Minecraft Bangla Survival"),{credentials:"omit"}).then(function(r){if(!r.ok||(r.headers.get("content-type")||"").indexOf("json")<0)throw 0;return r.json()}).then(function(d){var it=(d.items||[]).filter(function(v){return v&&v.id&&/^[\w-]{11}$/.test(String(v.id.videoId))&&v.snippet&&v.snippet.thumbnails}).slice(0,6);if(!it.length)throw 0;$("#yt").innerHTML=it.map(function(v){var sn=v.snippet,th=sn.thumbnails.medium||sn.thumbnails.default||{},u=safeImg(th.url);return '<a class="card vid" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+v.id.videoId+'">'+(u?'<img loading="lazy" src="'+esc(u)+'" alt="" data-opt="1">':'')+'<div class="body"><h3 style="font-size:17px">'+esc(String(sn.title).slice(0,120))+'</h3><p>'+esc(String(sn.channelTitle).slice(0,60))+'</p></div></a>'}).join("")}).catch(function(){var y=$("#yt");if(y)y.remove()});
-$("#gd").innerHTML=GD.map(function(g){return '<div class="cr"><div><h3>'+g[0]+'</h3><p>'+g[1]+'</p></div></div>'}).join("");
-$("#cm").innerHTML=CM.map(function(c){return '<div class="cmd"><code>'+esc(c[0])+'</code><span>'+c[1]+'</span><button class="link" data-copy="'+esc(c[0])+'">Copy</button></div>'}).join("");
-document.querySelectorAll("#cm [data-copy]").forEach(function(b){b.onclick=function(){sfx("orb");navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){toast("Copied command")})}});
-$("#tl").innerHTML=TL.map(function(t){return '<div><div class="p">'+t[0]+'</div><h3>'+t[1]+'</h3><p style="margin:6px 0 0;color:var(--muted);max-width:60ch">'+t[2]+'</p></div>'}).join("");
+(HOSTED?fetch("/api/youtube?q="+encodeURIComponent("Minecraft Bangla Survival"),{credentials:"omit"}):Promise.reject()).then(function(r){if(!r.ok||(r.headers.get("content-type")||"").indexOf("json")<0)throw 0;return r.json()}).then(function(d){var it=(d.items||[]).filter(function(v){return v&&v.id&&/^[\w-]{11}$/.test(String(v.id.videoId))&&v.snippet&&v.snippet.thumbnails}).slice(0,6);if(!it.length)throw 0;$("#yt").innerHTML=it.map(function(v){var sn=v.snippet,th=sn.thumbnails.medium||sn.thumbnails.default||{},u=safeImg(th.url);return '<a class="card vid" style="text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+v.id.videoId+'">'+(u?'<img loading="lazy" src="'+esc(u)+'" alt="" data-opt="1">':'')+'<div class="body"><h3 style="font-size:17px">'+esc(String(sn.title).slice(0,120))+'</h3><p>'+esc(String(sn.channelTitle).slice(0,60))+'</p></div></a>'}).join("")}).catch(function(){var y=$("#yt");if(y)y.remove()});
+$("#gd").innerHTML=GD.map(function(g){return '<div class="cr"><div><h3>'+esc(g[0])+'</h3><p>'+esc(g[1])+'</p></div></div>'}).join("");
+$("#cm").innerHTML=CM.map(function(c){return '<div class="cmd"><code>'+esc(c[0])+'</code><span>'+esc(c[1])+'</span><button class="link" data-copy="'+esc(c[0])+'">Copy</button></div>'}).join("");
+document.querySelectorAll("#cm [data-copy]").forEach(function(b){b.onclick=function(){sfx("orb");copyText(b.dataset.copy).then(function(){toast("Copied command")},function(){toast("Copy failed. Select the command and copy it manually.")})}});
+$("#tl").innerHTML=TL.map(function(t){return '<div><div class="p">'+esc(t[0])+'</div><h3>'+esc(t[1])+'</h3><p style="margin:6px 0 0;color:var(--muted);max-width:60ch">'+esc(t[2])+'</p></div>'}).join("");
 
 /* ---------- Player Skin / Head Lookup ---------- */
 $("#skin-fm").onsubmit=function(e){e.preventDefault();var u=$("#skin-in").value.trim().replace(/[^a-zA-Z0-9_]/g,"");if(!u){toast("Enter a valid Java username.");return}$("#skin-img").src="https://minotar.net/helm/"+encodeURIComponent(u)+"/64.png";ach("skin","Player Inspector");toast("Loaded "+u+"’s head")};
+
+$("#skin-img").addEventListener("error",function(){toast("Couldn’t load that player head. Check the username.")});
 
 /* ---------- Live Discord Widget (Server ID 1435896585002160234) ---------- */
 fetch("https://discord.com/api/guilds/1435896585002160234/widget.json",{credentials:"omit"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
@@ -466,6 +492,7 @@ fetch("https://discord.com/api/guilds/1435896585002160234/widget.json",{credenti
 }).catch(function(){$("#dc-cnt").textContent="BlockBangla Discord · Invite active (discord.gg/pE3tQ3t2v)"});
 
 /* ---------- Strict Minecraft-Only Chatbot UI (Backend-Enforced) ---------- */
+function fe(m){var e=new Error(m);e.friendly=true;return e}
 var aiBtn=$("#ai-btn"),aiBox=$("#ai-box"),aiLog=$("#ai-log"),aiFm=$("#ai-fm"),aiIn=$("#ai-in"),aiBusy=false;
 
 function lockChat(msg){
@@ -493,6 +520,7 @@ aiBtn.onclick=function(){
  aiBtn.setAttribute("aria-expanded",String(o));
  if(o&&!aiIn.disabled)aiIn.focus();
 };
+addEventListener("keydown",function(e){if(e.key==="Escape"&&aiBox.classList.contains("open")){aiBox.classList.remove("open");aiBtn.setAttribute("aria-expanded","false");aiBtn.focus()}});
 $("#ai-x").onclick=function(){
  aiBox.classList.remove("open");
  aiBtn.setAttribute("aria-expanded","false");
@@ -514,17 +542,17 @@ aiFm.onsubmit=function(e){
  var ac=new AbortController();
  var to=setTimeout(function(){ac.abort()},20000);
 
- fetch("/api/chat",{
+ (HOSTED?fetch("/api/chat",{
   method:"POST",
   headers:{"Content-Type":"application/json","Accept":"application/json"},
   body:JSON.stringify({message:q}),
   signal:ac.signal,
   credentials:"same-origin"
- })
+ }):Promise.reject(fe("CraftBot only works on the live site, not when this page is opened as a file.")))
   .then(function(r){
    var ct=r.headers.get("content-type")||"";
    if(ct.indexOf("application/json")<0){
-    throw new Error("Server returned HTTP "+r.status+" (non-JSON response). Ensure functions/api/chat.js is deployed on Cloudflare Pages.");
+    throw fe("CraftBot is offline right now. Please try again later.");
    }
    return r.json().then(function(d){return{ok:r.ok,status:r.status,d:d}});
   })
@@ -546,13 +574,9 @@ aiFm.onsubmit=function(e){
   })
   .catch(function(err){
    wait.remove();
-   if(err&&err.name==="AbortError"){
-    addMsg("bot","Error: Request timed out after 20 seconds. Please try again.");
-   }else if(err&&err.message){
-    addMsg("bot",err.message);
-   }else{
-    addMsg("bot","Network error: Could not reach /api/chat. Check your connection or deployment.");
-   }
+   if(err&&err.name==="AbortError"){addMsg("bot","Error: Request timed out after 20 seconds. Please try again.")}
+   else if(err&&err.friendly){addMsg("bot",err.message)}
+   else{addMsg("bot","CraftBot couldn’t be reached. Check your connection and try again.")}
   })
   .then(function(){
    clearTimeout(to);
@@ -562,8 +586,8 @@ aiFm.onsubmit=function(e){
 };
 
 /* ---------- Toggles & Form ---------- */
-$("#fx").textContent=calm?"FX: Off":"FX: On";$("#fx").setAttribute("aria-pressed",String(!calm));$("#fx").onclick=function(){try{localStorage.setItem("bb_calm",calm?"0":"1")}catch(e){}location.reload()};
-var bn=false;$("#lang").onclick=function(){bn=!bn;this.textContent=bn?"English":"বাংলা";document.documentElement.lang=bn?"bn":"en";setTimeout(moveInd,50);document.querySelectorAll("[data-bn]").forEach(function(e){if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=bn?e.dataset.bn:e.dataset.en})};
+$("#fx").querySelector(".lbl").textContent=calm?": Off":": On";$("#fx").setAttribute("aria-pressed",String(!calm));$("#fx").onclick=function(){try{localStorage.setItem("bb_calm",calm?"0":"1")}catch(e){}location.reload()};
+var bn=false;$("#lang").onclick=function(){bn=!bn;this.textContent=bn?"English":"বাংলা";this.lang=bn?"en":"bn";this.title=bn?"Switch language to English":"Switch language to Bengali";setTimeout(moveInd,50);document.querySelectorAll("[data-bn]").forEach(function(e){if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=bn?e.dataset.bn:e.dataset.en;if(bn)e.lang="bn";else e.removeAttribute("lang");e.removeAttribute("aria-label")})};
 
 var fm=$("#fm"),lastS=0,sent=0;
 [["name",80],["email",120],["message",1000]].forEach(function(p){var el=fm.elements[p[0]];if(el)el.maxLength=p[1]});
@@ -582,17 +606,19 @@ var bg=$('#burger'),mn=$('#menu');
 bg.onclick=function(){var o=mn.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
 addEventListener("keydown",function(e){if(e.key==="Escape"&&mn.classList.contains("open")){mn.classList.remove("open");bg.setAttribute("aria-expanded",false);bg.focus()}});
-var ind=document.createElement("span");ind.id="ind";ind.setAttribute("aria-hidden","true");mn.appendChild(ind);
-function moveInd(){var a=document.querySelector("nav a.on");if(!a||innerWidth<=820)return;var l=a.parentNode.offsetLeft,w=a.offsetWidth;if(window.gsap&&!RM)gsap.to(ind,{x:l,width:w,duration:.45,ease:"power3.out",overwrite:"auto"});else{ind.style.transform="translateX("+l+"px)";ind.style.width=w+"px"}}
+var ind=document.createElement("li");ind.id="ind";ind.setAttribute("aria-hidden","true");ind.setAttribute("role","presentation");mn.appendChild(ind);
+function moveInd(){var a=document.querySelector("nav a.on");if(!a||innerWidth<=1280)return;var l=a.parentNode.offsetLeft,w=a.offsetWidth;if(window.gsap&&!RM)gsap.to(ind,{x:l,width:w,duration:.45,ease:"power3.out",overwrite:"auto"});else{ind.style.transform="translateX("+l+"px)";ind.style.width=w+"px"}}
 addEventListener("resize",moveInd);setTimeout(moveInd,300);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
 var links=[].slice.call(document.querySelectorAll('nav a'));
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)});document.querySelectorAll('.hotbar a').forEach(function(h){h.classList.toggle('sel',h.dataset.id===e.target.id)});moveInd()}})},{rootMargin:'-45% 0px -50% 0px'});
 ['home','servers','events','news','creators','learn','history','community'].forEach(function(id){io.observe(document.getElementById(id))});
 
-/* ---------- Card tilt ---------- */
-if(!RM&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.tilt').forEach(function(c){
-c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateY('+x*7+'deg) rotateX('+-y*7+'deg)'});
-c.addEventListener('pointerleave',function(){c.style.transform=''})})}
+/* ---------- Card tilt (delegated) ---------- */
+if(!RM&&matchMedia('(hover:hover)').matches){
+ var TS='.tilt,#sv .card,.vid';
+ document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest(TS);if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateY('+x*7+'deg) rotateX('+-y*7+'deg)'},{passive:true});
+ document.addEventListener('pointerout',function(e){var c=e.target.closest&&e.target.closest(TS);if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+}
 
 /* ---------- Achievements, hotbar, splash & Konami Nether Portal ---------- */
 var AK="bb_ach",got={};try{got=JSON.parse(localStorage.getItem(AK)||"{}")||{}}catch(e){got={}}
@@ -607,15 +633,16 @@ var HB=[["home","🏠","Home"],["servers","🖥️","Servers"],["events","📅",
 var hbar=document.createElement("div");hbar.className="hotbar";hbar.setAttribute("role","navigation");hbar.setAttribute("aria-label","Quick jump, keys 1 to 8");
 hbar.innerHTML=HB.map(function(h,i){return '<a href="#'+h[0]+'" data-id="'+h[0]+'" title="'+h[2]+' ('+(i+1)+')" aria-label="'+h[2]+'"><span aria-hidden="true">'+h[1]+'</span><kbd aria-hidden="true">'+(i+1)+'</kbd></a>'}).join("");document.body.appendChild(hbar);
 
-var KONAMI=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"],kPos=0;
+var KONAMI=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"],kh=[];
 addEventListener("keydown",function(e){
- if(e.key.toLowerCase()===KONAMI[kPos].toLowerCase()){kPos++;if(kPos===KONAMI.length){kPos=0;var on=document.documentElement.classList.toggle("nether");document.body.classList.add("portal-flash");setTimeout(function(){document.body.classList.remove("portal-flash")},1400);ach("nether","We Need to Go Deeper");toast(on?"Entered the Nether Dimension!":"Returned to the Overworld!")}}else{kPos=0}
+ if(!e.key)return;kh.push(e.key.toLowerCase());if(kh.length>KONAMI.length)kh.shift();
+ if(kh.length===KONAMI.length&&kh.every(function(k,i){return k===KONAMI[i].toLowerCase()})){kh=[];var on=document.documentElement.classList.toggle("nether");$("#main").classList.add("portal-flash");setTimeout(function(){$("#main").classList.remove("portal-flash")},1400);ach("nether","We Need to Go Deeper");toast(on?"Entered the Nether Dimension!":"Returned to the Overworld!")}
  if(e.ctrlKey||e.metaKey||e.altKey)return;if(/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||""))return;var n=parseInt(e.key,10);if(n>=1&&n<=8){var el=document.getElementById(HB[n-1][0]);if(el)el.scrollIntoView({behavior:RM?"auto":"smooth"})}});
 var SP=["Made by Tanxim!","Hello, Bangladesh!","Java + Bedrock!","Punch a tree!","Beware of creepers!","Try ↑↑↓↓←→←→BA!","Now with achievements!"],spi=0;
 setInterval(function(){if(document.hidden)return;spi=(spi+1)%SP.length;var e=$("#spl");if(e)e.textContent=SP[spi]},3500);
 
 /* ---------- Three.js voxel island (interactive orbit + Day/Night + Phantom) ---------- */
-var cv=$('#c');
+var cv=$('#c'),K={z:0};
 try{
 var R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
 var small=innerWidth<820;R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
@@ -672,14 +699,14 @@ for(var i=0;i<pn;i++){pp[i*3]=(rnd()-.5)*40;pp[i*3+1]=rnd()*18-4;pp[i*3+2]=(rnd(
 pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
 var pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0x9dff3c,size:.2,transparent:true,opacity:.8}));S.add(pts);
 function size(){var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?60:42;cam.updateProjectionMatrix()}
-addEventListener('resize',size);size();cv.addEventListener('webglcontextlost',function(e){e.preventDefault();heroVis=false;cv.style.display='none';$('#hero').style.background='linear-gradient(#1F1E1D,#3a2a22)'});
+addEventListener('resize',function(){size();if(RM)frame(0)});size();cv.addEventListener('webglcontextlost',function(e){e.preventDefault();heroVis=false;cv.style.display='none';$('#hero').style.background='linear-gradient(#1F1E1D,#3a2a22)'});
 var mx=0,my=0,sc=0,heroVis=true,drag=false,px=0,py=0,rotY=0,pitch=0,isDay=false;
 cv.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;py=e.clientY});
-addEventListener('pointerup',function(){drag=false});
-addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(drag){rotY+=(e.clientX-px)*.008;pitch=Math.max(-.45,Math.min(.65,pitch+(e.clientY-py)*.006));px=e.clientX;py=e.clientY}});
+addEventListener('pointerup',function(){drag=false});addEventListener('pointercancel',function(){drag=false});
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(drag){rotY+=(e.clientX-px)*.008;pitch=Math.max(-.45,Math.min(.65,pitch+(e.clientY-py)*.006));px=e.clientX;py=e.clientY;if(RM)frame(0)}});
 $("#sky").onclick=function(){isDay=!isDay;this.textContent=isDay?"☾ Night":"☀ Day";this.setAttribute("aria-pressed",String(isDay));ach("sky","Time Lord");if(RM)frame(0)};
 new IntersectionObserver(function(e){heroVis=e[0].isIntersecting;if(heroVis)loop()},{threshold:0}).observe($('#hero'));
-var K={z:0},CA=new THREE.Color(0xffd9b8),CB=new THREE.Color(0xff8a5c),BA=new THREE.Color(0x14213d),BB=new THREE.Color(0x2a1530),DAY_SKY=new THREE.Color(0x78a7ff),DAY_SUN=new THREE.Color(0xfff8e7);
+var CA=new THREE.Color(0xffd9b8),CB=new THREE.Color(0xff8a5c),BA=new THREE.Color(0x14213d),BB=new THREE.Color(0x2a1530),DAY_SKY=new THREE.Color(0x78a7ff),DAY_SUN=new THREE.Color(0xfff8e7);
 function frame(t){
  var a=(RM?.6:t*.00008+.6+sc*1.2)+rotY;
  var r=(small?34:27)*(1+K.z),hy=11-sc*5+pitch*12;
@@ -698,21 +725,21 @@ function frame(t){
 var run=false;function loop(){if(!heroVis||run)return;run=true;requestAnimationFrame(function(t){run=false;frame(t);if(!RM)loop()})}
 if(RM)frame(0);else loop();
 addEventListener('scroll',function(){sc=Math.min(1,scrollY/innerHeight);if(RM)frame(0)},{passive:true});
-}catch(e){cv.style.display='none';$('#hero').style.background='linear-gradient(#1F1E1D,#3a2a22)'}
+}catch(e){cv.style.display='none';$('#hero').style.background='linear-gradient(#1F1E1D,#3a2a22)';$('#sky').hidden=true;var tip=document.querySelector('.hero-tip');if(tip)tip.hidden=true}
 
 /* ---------- GSAP choreography ---------- */
-var ld=$('#load');
+var ld=$('#load');setTimeout(function(){if(ld.parentNode)ld.remove()},5000);
 function done(){gsap.to(ld,{opacity:0,duration:.5,onComplete:function(){ld.remove()}})}
-if(window.gsap&&!RM){
+if(window.gsap&&window.ScrollTrigger&&!RM){
  gsap.registerPlugin(ScrollTrigger);
  var h1=$('#h1');h1.innerHTML=h1.innerHTML.split('<br>').map(function(l){return '<span style="display:block;overflow:hidden"><span class="ln" style="display:block">'+l+'</span></span>'}).join('');
  setTimeout(done,750);
  gsap.timeline({delay:.5}).from('.ln',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.14})
   .from('.hero-in p',{opacity:0,y:18,duration:.7,ease:'power2.out'},'-=.4')
   .from('.btns .btn',{opacity:0,y:14,duration:.5,stagger:.1,ease:'back.out(1.6)'},'-=.3');
- gsap.utils.toArray('.head').forEach(function(h){gsap.from(h.children,{scrollTrigger:{trigger:h,start:'top 85%'},opacity:0,y:30,duration:.8,stagger:.12,ease:'power3.out'})});
+ gsap.utils.toArray('.head').forEach(function(h){gsap.from(h.querySelectorAll('p'),{scrollTrigger:{trigger:h,start:'top 85%'},opacity:0,y:30,duration:.8,ease:'power3.out'})});
  ScrollTrigger.batch('#mj .card,#nw .card',{start:'top 90%',once:true,onEnter:function(b){gsap.from(b,{opacity:0,y:40,rotateX:-8,duration:.8,stagger:.12,ease:'power3.out',clearProps:'opacity,transform'})}});
- gsap.from('#community .box',{scrollTrigger:{trigger:'#community',start:'top 80%'},clipPath:'inset(0 0 100% 0)',duration:1,ease:'power3.inOut'});
+ gsap.from('#community .box',{scrollTrigger:{trigger:'#community',start:'top 80%'},clipPath:'inset(0 0 100% 0)',duration:1,ease:'power3.inOut',clearProps:'clipPath'});
 
  var fine=matchMedia('(hover:hover)').matches;
  if(typeof isl!=="undefined"&&isl){
@@ -742,7 +769,7 @@ if(window.gsap&&!RM){
    gsap.to(p,{x:(Math.random()-.5)*110,y:-30-Math.random()*70,rotation:Math.random()*180,opacity:0,duration:.8,ease:"power2.out",onComplete:function(){this.targets()[0].remove()}})}});
  addEventListener("load",function(){ScrollTrigger.refresh()});setTimeout(function(){ScrollTrigger.refresh()},2500);
 
- gsap.utils.toArray(".head h2").forEach(function(h){var t=h.textContent;h.setAttribute("aria-label",t);h.innerHTML=Array.from(t).map(function(c){return c===" "?" ":'<span aria-hidden="true" style="display:inline-block">'+c+'</span>'}).join("");
+ gsap.utils.toArray(".head h2").forEach(function(h){var t=h.textContent;h.setAttribute("aria-label",t);h.innerHTML=Array.from(t).map(function(c){return c===" "?" ":'<span aria-hidden="true" style="display:inline-block">'+esc(c)+'</span>'}).join("");
   gsap.from(h.children,{yPercent:120,opacity:0,rotate:8,duration:.7,stagger:.025,ease:"back.out(1.7)",scrollTrigger:{trigger:h,start:"top 88%"}})});
  gsap.utils.toArray(".tile img").forEach(function(im){gsap.fromTo(im,{yPercent:-7},{yPercent:7,ease:"none",scrollTrigger:{trigger:im.parentNode,start:"top bottom",end:"bottom top",scrub:true}})});
  var wm=document.querySelector(".wm");if(wm){wm.innerHTML=Array.from(wm.textContent).map(function(c){return "<span>"+c+"</span>"}).join("");gsap.from(wm.children,{yPercent:110,duration:.9,stagger:.05,ease:"power4.out",clearProps:"transform",scrollTrigger:{trigger:wm,start:"top 98%"}})}
@@ -760,8 +787,6 @@ if(window.gsap&&!RM){
   var cxq=gsap.quickTo(cur,"x",{duration:.25,ease:"power3.out"}),cyq=gsap.quickTo(cur,"y",{duration:.25,ease:"power3.out"}),seen=false;
   addEventListener("pointermove",function(e){if(!seen){seen=true;cur.style.opacity=1}cxq(e.clientX-7);cyq(e.clientY-7)},{passive:true});
   document.addEventListener("pointerover",function(e){var h=e.target.closest&&e.target.closest("a,button,.card,input,select,textarea,.ev");gsap.to(cur,{scale:h?2.4:1,rotation:h?45:0,duration:.25,overwrite:"auto"})});
-  document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest("#sv .card,.vid");if(c){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform="perspective(800px) rotateY("+x*7+"deg) rotateX("+-y*7+"deg)"}},{passive:true});
-  document.addEventListener("pointerout",function(e){var c=e.target.closest&&e.target.closest("#sv .card,.vid");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});
  }
 
  gsap.to(document.body,{backgroundPositionY:"-400px",ease:"none",scrollTrigger:{start:0,end:"max",scrub:true}});
